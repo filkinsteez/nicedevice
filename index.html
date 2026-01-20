@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nice Device</title>
+  <link rel="stylesheet" href="/src/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <!-- Control Panel -->
+    <aside id="controls">
+      <div class="logo">
+        <h1>Nice Device</h1>
+        <span class="version">v1</span>
+      </div>
+
+      <div class="control-group">
+        <label>Screen Image</label>
+        <button id="upload-btn" class="btn-primary">
+          <span>Upload Image</span>
+        </button>
+        <input type="file" id="image-input" accept="image/png,image/jpeg,image/webp" hidden>
+        <div id="image-preview" class="image-preview hidden"></div>
+      </div>
+
+      <div class="control-group">
+        <label>Camera Preset</label>
+        <div id="preset-selector" class="preset-grid">
+          <!-- Presets injected by JS -->
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Background</label>
+        <div class="color-picker-wrapper">
+          <input type="color" id="bg-color" value="#ffffff">
+          <span id="bg-color-value">#ffffff</span>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Export</label>
+        <div class="export-controls">
+          <select id="export-format">
+            <option value="png">PNG</option>
+            <option value="jpeg">JPG</option>
+          </select>
+          <select id="export-scale">
+            <option value="1">1x</option>
+            <option value="2">2x</option>
+            <option value="3">3x</option>
+          </select>
+          <button id="export-btn" class="btn-primary">Export</button>
+        </div>
+      </div>
+
+      <div class="control-group coming-soon">
+        <label>Environments</label>
+        <span class="badge">Coming Soon</span>
+      </div>
+    </aside>
+
+    <!-- Canvas Container -->
+    <main id="canvas-container">
+      <canvas id="render-canvas"></canvas>
+      <div id="loading-overlay" class="loading">
+        <div class="spinner"></div>
+        <span>Loading...</span>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
